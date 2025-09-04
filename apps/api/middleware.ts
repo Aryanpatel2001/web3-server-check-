@@ -1,11 +1,12 @@
 import type { NextFunction, Request, Response } from "express";
+import jwt from 'jsonwebtoken'
+export function authMiddleware(req: Request, res: Response, next: NextFunction) {
+  const token = req.headers['authorization']
+  if(!token){
+    return res.status(401).json({error:"Unauthorized"})
+  }
 
-export function authMiddleware(req:Request , res:Response , next:NextFunction) {
-    const authHeader = req.headers['authorization']
-    if (!authHeader) {
-        return res.status(401).json({ error: "Unauthorized" })
-    }
-    req.userId = "1"
-    next()
+  const decoded = jwt.verify
+  req.userId = "4"
+  next()
 }
-  

@@ -14,5 +14,8 @@
   },
   "dependencies": {
     "@prisma/client": "^6.15.0"
+  },
+  "prisma":{
+    "seed":"./prisma/seed.ts"
   }
 }
